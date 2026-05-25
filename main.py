@@ -4,12 +4,12 @@ from pymongo import MongoClient
 from pydantic import BaseModel
 from typing import Optional
 import uuid
+import os
 
-# ==========================================
-# KONFIGURASI
-# ==========================================
-MONGO_URI = "mongodb+srv://ddimzuu:drmwnmas12@cluster0.rd9okdr.mongodb.net/?appName=Cluster0"  # ← GANTI INI
 
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    MONGO_URI = "mongodb+srv://ddimzuu:drmwnmas12@cluster0.rd9okdr.mongodb.net/?appName=Cluster0"
 client = MongoClient(MONGO_URI)
 db = client["personal_skincare_tracker"]
 col_produk = db["produk_perawatan"]
